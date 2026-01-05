@@ -1,0 +1,10 @@
+
+> posterai@0.1.0 start
+> next start -p 3003
+
+▲ Next.js 16.1.0
+- Local:         http://localhost:3003
+- Network:       http://192.168.1.22:3003
+
+✓ Starting...
+✓ Ready in 485ms
