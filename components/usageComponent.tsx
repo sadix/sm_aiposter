@@ -16,7 +16,7 @@ export function UsageComponent (props:UsageComponentProps){
   const [dclass, setDclass] = useState('poper d-none');
   const [isOpen, setIsOpen] = useState(false);
 
-console.log(props.usageObject);
+//console.log(props.usageObject);
  const usages:Usage[] = Object.keys(props.usageObject).map(key => {
     //console.log(key);
     if(!(key=="total")){
@@ -29,9 +29,9 @@ console.log(props.usageObject);
     }else{
       return{
             name: key,
-            cost:"",
+            cost:JSON.parse(JSON.stringify(props.usageObject))[key],
             count:"",
-            unit:JSON.parse(JSON.stringify(props.usageObject))[key],
+            unit:"",
         }
     }
  }
@@ -44,7 +44,7 @@ console.log(props.usageObject);
       setIsOpen(false);
     }
     else{
-      setDclass('poper');
+      setDclass('poper px-6 py-8 rounded-2xl');
       setIsOpen(true);
     }
 
@@ -53,8 +53,10 @@ console.log(props.usageObject);
   return (
     
     <div >
-        <button onClick={handleClick}>usage</button>
-        <table className={dclass}>
+        <button onClick={handleClick}>usage &#9660;</button>
+
+        <div className={dclass} > 
+        <table >
             <thead>
             <tr>
               <th scope="col">Resource</th>
@@ -64,19 +66,20 @@ console.log(props.usageObject);
             </tr>
           </thead>
           <tbody>
-            
-          
-          </tbody>
-            {usages.map((data:Usage,index:number)=> (
-              <tr>
-              <th key={index} scope="row">{data.name}</th>
+             {usages.map((data:Usage,index:number)=> (
+              <tr key={index} >
+              <td scope="row">{data.name}</td>
               <td>{data.unit}</td>
               <td>{data.count}</td>
               <td>{data.cost}</td>
             </tr>
             ))}
+          
+          </tbody>
+           
             
         </table>
+        </div>
       
     </div>
   );

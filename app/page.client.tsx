@@ -240,7 +240,7 @@ export default function ProductPosterSaaS() {
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50">
       {/* Header */}
       <header className="bg-white border-b border-gray-200 shadow-sm">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col items-center justify-between sm:flex-row">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-blue-600 rounded-xl flex items-center justify-center">
               <Sparkles className="w-6 h-6 text-white" />
@@ -254,7 +254,7 @@ export default function ProductPosterSaaS() {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-sm text-gray-600">Free Plan</span>
+    
             
             {puterAuth? (<><span className="text-sm text-gray-600">{puterAuth.username} is on line |</span><UsageComponent usageObject={puterAuth.usage} /></> ):('OFFLINE') }
             <button className="px-4 py-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-lg text-sm font-medium hover:shadow-lg transition-shadow" onClick={() => { puter.auth.signIn()}}>
